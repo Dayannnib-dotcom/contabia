@@ -159,19 +159,19 @@ const IDE = "https://ide.madeira.gov.pt";
 const COMPETE = "https://www.compete2030.gov.pt/avisos/";
 
 /**
- * Catálogo de partida, verificado em fontes oficiais e de consultoras a 13/11/2026 (revisto a 30/11/2026).
+ * Catálogo de partida, verificado em fontes oficiais e de consultoras a 13/11/2026 (revisto a 03/12/2026).
  * O administrador publica versões novas em POST /v1/admin/apoios.
  */
 export const CATALOGO_BASE: Catalogo = {
-  versao: "2026-11-30",
-  verificadoEm: "2026-11-30",
+  versao: "2026-12-03",
+  verificadoEm: "2026-12-03",
   linhas: [
     {
       id: "m2030-2026-38", codigo: "M2030-2026-38", nome: "Funcionamento 2030 — Outros custos de funcionamento", programa: "Madeira 2030 (FEDER) · IDE-RAM",
       resumo: "Compensa custos de funcionamento acrescidos pela ultraperiferia: Segurança Social, rendas, eletricidade e água, serviços de contabilidade.",
-      regioes: ["PT-MA"], dimensoes: TODAS, estado: "aberto", inicio: "2026-10-30T15:00", fim: "2026-12-04T17:00",
+      regioes: ["PT-MA"], dimensoes: TODAS, estado: "aberto", inicio: "2026-10-30T15:00", fim: "2026-12-11T17:00",
       apoio: "Não reembolsável: 30% (+10% no Porto Santo); montante fixo até 20 mil euros (micro) ou 25 mil euros (restantes)", ligacao: IDE,
-      nota: "Exige contabilidade organizada. Despesa elegível mínima de 7500 euros. Empresas da Zona Franca da Madeira não são elegíveis. Candidatura no Balcão dos Fundos.", verificadoEm: "2026-11-30",
+      nota: "Exige contabilidade organizada. Despesa elegível mínima de 7500 euros. Empresas da Zona Franca da Madeira não são elegíveis. Candidatura no Balcão dos Fundos. Prazo prorrogado de 4/12 para 11/12/2026 às 17h.", verificadoEm: "2026-12-03",
     },
     {
       id: "m2030-2026-35", codigo: "M2030-2026-35", nome: "Funcionamento 2030 — Transportes", programa: "Madeira 2030 (FEDER) · IDE-RAM",
@@ -189,20 +189,20 @@ export const CATALOGO_BASE: Catalogo = {
     {
       id: "mpr-2026-7", codigo: "MPr-2026-7", nome: "SIID — Demonstradores", programa: "COMPETE 2030",
       resumo: "Projetos de I&D que demonstram uma tecnologia ou produto novo em ambiente real.",
-      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2026-12-29T17:00", ligacao: COMPETE, verificadoEm: "2026-11-30",
+      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2026-12-29T17:00", ligacao: COMPETE, verificadoEm: "2026-12-03",
     },
     {
       id: "mpr-2026-4", codigo: "MPr-2026-4", nome: "SIID — I&D com parceiros europeus", programa: "COMPETE 2030",
       resumo: "Internacionalização de I&D: projetos de investigação com parceiros de outros países europeus.",
       regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "fechado", fim: "2026-11-25T17:00", ligacao: COMPETE,
-      nota: "Receção de candidaturas suspensa no COMPETE 2030 desde as 17h de 25/11/2026 (o prazo previsto era 29/12/2026).", verificadoEm: "2026-11-30",
+      nota: "Receção de candidaturas suspensa no COMPETE 2030 desde as 17h de 25/11/2026 (o prazo previsto era 29/12/2026).", verificadoEm: "2026-12-03",
     },
     {
       id: "mpr-2026-01", codigo: "MPR-2026-01", nome: "SITCE — Descarbonização (Regime Contratual de Investimento)", programa: "COMPETE 2030",
       resumo: "Grandes projetos de investimento para reduzir emissões e consumo de energia nos processos da empresa.",
       regioes: ["PT"], territorio: "as regiões Norte, Centro, Lisboa, Alentejo e Algarve", dimensoes: ["grande"], estado: "aberto", fim: "2026-12-30T18:00",
       ligacao: "https://www.compete2030.gov.pt/wp-content/uploads/2026/01/Aviso-MPR-2026-01-Apoios-a-Eficiencia-energetica-e-Descarbonizacao-Empresas-26_01_2026_Publicado.pdf",
-      nota: "Só a fase do Regime Contratual de Investimento (grandes empresas, despesa elegível mínima de 25 M€, ou 15 M€ com interesse estratégico) continua aberta. O regime geral já fechou.", verificadoEm: "2026-11-30",
+      nota: "Só a fase do Regime Contratual de Investimento (grandes empresas, despesa elegível mínima de 25 M€, ou 15 M€ com interesse estratégico) continua aberta. O regime geral já fechou.", verificadoEm: "2026-12-03",
     },
     {
       id: "mpr-2026-11", codigo: "MPr-2026-11", nome: "SIID — I&D Empresarial (individual e em copromoção)", programa: "Centro 2030, Alentejo 2030, Algarve 2030 e Lisboa 2030",
@@ -216,32 +216,32 @@ export const CATALOGO_BASE: Catalogo = {
       id: "mpr-2026-9", codigo: "MPr-2026-9", nome: "STEP — I&D&I em tecnologias digitais e biotecnologia", programa: "COMPETE 2030 (STEP)",
       resumo: "I&D e inovação em tecnologias digitais, deep tech ou biotecnologia.",
       regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-04T17:00", ligacao: COMPETE,
-      nota: "O projeto tem de ser nestas tecnologias, qualquer que seja o setor.", verificadoEm: "2026-11-30",
+      nota: "O projeto tem de ser nestas tecnologias, qualquer que seja o setor.", verificadoEm: "2026-12-03",
     },
     {
       id: "mpr-2026-10", codigo: "MPr-2026-10", nome: "STEP — Inovação produtiva em tecnologias digitais e biotecnologia", programa: "COMPETE 2030 (STEP)",
       resumo: "Investimento produtivo para fabricar ou desenvolver tecnologias digitais, deep tech ou biotecnologia.",
       regioes: ["PT"], territorio: "as regiões Norte, Centro, Alentejo e Algarve", dimensoes: TODAS, estado: "aberto", fim: "2027-01-04T17:00", ligacao: COMPETE,
-      nota: "No Algarve a candidatura é separada. Exige contabilidade organizada.", verificadoEm: "2026-11-30",
+      nota: "No Algarve a candidatura é separada. Exige contabilidade organizada.", verificadoEm: "2026-12-03",
     },
     {
       id: "compete2030-2026-11", codigo: "COMPETE2030-2026-11", nome: "STEP — I&D&I em tecnologias de energia limpa", programa: "COMPETE 2030 (STEP)",
       resumo: "I&D e inovação em tecnologias limpas e eficientes do ponto de vista energético.",
-      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-04T17:00", ligacao: COMPETE, verificadoEm: "2026-11-30",
+      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-04T17:00", ligacao: COMPETE, verificadoEm: "2026-12-03",
     },
     {
       id: "compete2030-2026-12", codigo: "COMPETE2030-2026-12", nome: "STEP — Inovação produtiva em tecnologias de energia limpa", programa: "COMPETE 2030 (STEP)",
       resumo: "Investimento produtivo em tecnologias limpas e eficientes do ponto de vista energético.",
-      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-04T17:00", ligacao: COMPETE, verificadoEm: "2026-11-30",
+      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-04T17:00", ligacao: COMPETE, verificadoEm: "2026-12-03",
     },
     {
       id: "norte2030-2026-28", codigo: "NORTE2030-2026-28", nome: "SI Base Territorial — CIM Cávado", programa: "Norte 2030 (FEDER) · CIM Cávado",
       resumo: "Criação, modernização ou expansão de micro e pequenas empresas com estabelecimento na sub-região do Cávado (investimento de 25 mil a menos de 300 mil euros).",
       regioes: ["PT"], territorio: "a sub-região do Cávado (NUTS III)", dimensoes: ["micro", "pequena"], divisoes: ["13", "14", "25", "26", "55", "72", "93"],
-      estado: "aberto", fim: "2026-11-30T18:00",
+      estado: "fechado", fim: "2026-11-30T18:00",
       apoio: "Subvenção: 40%, ou 50% em territórios de baixa densidade; +10 pontos com a estratégia PROVERE Minho In",
       ligacao: "https://www.cimcavado.pt/en/apresentacao-de-candidaturas-para-apoio-a-micro-e-pequenas-empresas-na-sub-regiao-do-cavado",
-      nota: "Só alguns CAE: 13, 14, 25, 26, alojamento (55, exceto 554 e 55201, só em territórios de baixa densidade e freguesias rurais), 7210 e 93293. Exige contabilidade organizada, 3 meses de atividade e pelo menos 1 posto de trabalho. Confirme no aviso.", verificadoEm: "2026-11-19",
+      nota: "Só alguns CAE: 13, 14, 25, 26, alojamento (55, exceto 554 e 55201, só em territórios de baixa densidade e freguesias rurais), 7210 e 93293. Candidaturas encerradas a 30/11/2026.", verificadoEm: "2026-12-03",
     },
     {
       id: "algarve-2026-5", codigo: "ALGARVE-2026-5", nome: "SI Base Territorial — Algarve", programa: "Algarve 2030 (FEDER)",
@@ -269,31 +269,31 @@ export const CATALOGO_BASE: Catalogo = {
       regioes: ["PT-MA"], dimensoes: ["micro", "pequena"], excluiDivisoes: ["01", "02", "36", "50", "51", "53", "64", "65", "66", "68", "87", "88", "91", "92", "94", "97", "98", "99"],
       estado: "previsto", apoio: "Não reembolsável: 50% (+10% em Porto Moniz, São Vicente, Santana e Porto Santo)",
       ligacao: "https://joram.madeira.gov.pt/joram/1serie/Ano%20de%202026/ISerie-209-2026-11-18.pdf",
-      nota: "Regulamento publicado (Portaria n.º 647/2026, JORAM de 18/11/2026); o aviso ainda não foi publicado. O plano anual prevê-o para 30/11 a 31/12/2026. Há mais exclusões parciais de CAE (ex.: 35, 411, 93): confirme no aviso.", verificadoEm: "2026-11-30",
+      nota: "Regulamento publicado (Portaria n.º 647/2026, JORAM de 18/11/2026); o aviso ainda não foi publicado. O plano anual indica o período de 30/11 a 31/12/2026, mas o lançamento para janeiro a abril de 2027. Há mais exclusões parciais de CAE (ex.: 35, 411, 93): confirme no aviso.", verificadoEm: "2026-12-03",
     },
     {
       id: "acores2030-2026-15", codigo: "ACORES2030-2026-15", nome: "Construir 2030 — Pequenos Negócios", programa: "Açores 2030",
       resumo: "Investimento de micro e pequenas empresas: criação, modernização ou ampliação do negócio (investimento de 5 mil a 75 mil euros).",
-      regioes: ["PT-AC"], dimensoes: ["micro", "pequena"], estado: "aberto", inicio: "2026-06-01", fim: "2026-11-30T18:00",
+      regioes: ["PT-AC"], dimensoes: ["micro", "pequena"], estado: "fechado", inicio: "2026-06-01", fim: "2026-11-30T18:00",
       apoio: "Não reembolsável: 50% a 60% conforme a ilha, até 70% com prémios",
       ligacao: "https://portugal2030.pt/wp-content/uploads/sites/3/2026/06/AVISO-ACORES2030-2026-15-Pequenos-Negocios.pdf",
-      nota: "Última fase: 30/11 às 17h dos Açores. Só algumas atividades CAE são elegíveis: confirme a lista no aviso.", verificadoEm: "2026-11-13",
+      nota: "Candidaturas encerradas (última fase a 30/11/2026).", verificadoEm: "2026-12-03",
     },
     {
       id: "acores2030-2026-16", codigo: "ACORES2030-2026-16", nome: "Construir 2030 — Jovem Investidor", programa: "Açores 2030",
       resumo: "Investimento de empresas com menos de 2 anos, detidas maioritariamente por jovens dos 18 aos 40 anos.",
-      regioes: ["PT-AC"], dimensoes: PME, estado: "aberto", fim: "2026-11-30T18:00",
+      regioes: ["PT-AC"], dimensoes: PME, estado: "fechado", fim: "2026-11-30T18:00",
       apoio: "Não reembolsável: 45% a 55% conforme a ilha, até 70% com majorações e prémios",
       ligacao: "https://portugal2030.pt/wp-content/uploads/sites/3/2026/07/AVISO-ACORES2030-2026-16-Jovem-Investidor.pdf",
-      nota: "Última fase: 30/11 às 17h dos Açores. Investimento de 15 mil a 350 mil euros. Só algumas atividades CAE são elegíveis: confirme no aviso.", verificadoEm: "2026-11-13",
+      nota: "Candidaturas encerradas (última fase a 30/11/2026).", verificadoEm: "2026-12-03",
     },
     {
       id: "acores2030-2026-21", codigo: "ACORES2030-2026-21", nome: "Construir 2030 — Base Económica Local", programa: "Açores 2030 (FEDER)",
       resumo: "Investimento produtivo de PME na indústria, construção, comércio, restauração e serviços (investimento acima de 50 mil euros).",
-      regioes: ["PT-AC"], dimensoes: PME, estado: "aberto", inicio: "2026-09-01", fim: "2026-11-30T18:00",
+      regioes: ["PT-AC"], dimensoes: PME, estado: "fechado", inicio: "2026-09-01", fim: "2026-11-30T18:00",
       apoio: "Não reembolsável: 35% a 45% conforme a ilha, até 65% com prémios",
       ligacao: "https://portugal2030.pt/wp-content/uploads/sites/3/2026/09/AVISO-ACORES2030-2026-21-Base-Economica-Local.pdf",
-      nota: "Última fase: 30/11 às 17h dos Açores. Só algumas atividades CAE são elegíveis: confirme no aviso.", verificadoEm: "2026-11-30",
+      nota: "Candidaturas encerradas (última fase a 30/11/2026).", verificadoEm: "2026-12-03",
     },
     {
       id: "mar2030-2026-34", codigo: "MAR2030-2026-34", nome: "Mar 2030 — GAL ADELIAÇOR MAR", programa: "Mar 2030 (FEAMPA)",
