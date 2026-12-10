@@ -159,19 +159,19 @@ const IDE = "https://ide.madeira.gov.pt";
 const COMPETE = "https://www.compete2030.gov.pt/avisos/";
 
 /**
- * Catálogo de partida, verificado em fontes oficiais e de consultoras a 13/11/2026 (revisto a 03/12/2026).
+ * Catálogo de partida, verificado em fontes oficiais e de consultoras a 13/11/2026 (revisto a 10/12/2026).
  * O administrador publica versões novas em POST /v1/admin/apoios.
  */
 export const CATALOGO_BASE: Catalogo = {
-  versao: "2026-12-03",
-  verificadoEm: "2026-12-03",
+  versao: "2026-12-10",
+  verificadoEm: "2026-12-10",
   linhas: [
     {
       id: "m2030-2026-38", codigo: "M2030-2026-38", nome: "Funcionamento 2030 — Outros custos de funcionamento", programa: "Madeira 2030 (FEDER) · IDE-RAM",
       resumo: "Compensa custos de funcionamento acrescidos pela ultraperiferia: Segurança Social, rendas, eletricidade e água, serviços de contabilidade.",
       regioes: ["PT-MA"], dimensoes: TODAS, estado: "aberto", inicio: "2026-10-30T15:00", fim: "2026-12-11T17:00",
       apoio: "Não reembolsável: 30% (+10% no Porto Santo); montante fixo até 20 mil euros (micro) ou 25 mil euros (restantes)", ligacao: IDE,
-      nota: "Exige contabilidade organizada. Despesa elegível mínima de 7500 euros. Empresas da Zona Franca da Madeira não são elegíveis. Candidatura no Balcão dos Fundos. Prazo prorrogado de 4/12 para 11/12/2026 às 17h.", verificadoEm: "2026-12-03",
+      nota: "Exige contabilidade organizada. Despesa elegível mínima de 7500 euros. Empresas da Zona Franca da Madeira não são elegíveis. Candidatura no Balcão dos Fundos. Prazo prorrogado de 4/12 para 11/12/2026 às 17h.", verificadoEm: "2026-12-10",
     },
     {
       id: "m2030-2026-35", codigo: "M2030-2026-35", nome: "Funcionamento 2030 — Transportes", programa: "Madeira 2030 (FEDER) · IDE-RAM",
@@ -269,7 +269,7 @@ export const CATALOGO_BASE: Catalogo = {
       regioes: ["PT-MA"], dimensoes: ["micro", "pequena"], excluiDivisoes: ["01", "02", "36", "50", "51", "53", "64", "65", "66", "68", "87", "88", "91", "92", "94", "97", "98", "99"],
       estado: "previsto", apoio: "Não reembolsável: 50% (+10% em Porto Moniz, São Vicente, Santana e Porto Santo)",
       ligacao: "https://joram.madeira.gov.pt/joram/1serie/Ano%20de%202026/ISerie-209-2026-11-18.pdf",
-      nota: "Regulamento publicado (Portaria n.º 647/2026, JORAM de 18/11/2026); o aviso ainda não foi publicado. O plano anual indica o período de 30/11 a 31/12/2026, mas o lançamento para janeiro a abril de 2027. Há mais exclusões parciais de CAE (ex.: 35, 411, 93): confirme no aviso.", verificadoEm: "2026-12-03",
+      nota: "Regulamento publicado (Portaria n.º 647/2026, JORAM de 18/11/2026); o aviso ainda não foi publicado. O plano anual indica o período de 30/11 a 31/12/2026, mas o lançamento para janeiro a abril de 2027. Há mais exclusões parciais de CAE (ex.: 35, 411, 93): confirme no aviso.", verificadoEm: "2026-12-10",
     },
     {
       id: "acores2030-2026-15", codigo: "ACORES2030-2026-15", nome: "Construir 2030 — Pequenos Negócios", programa: "Açores 2030",
@@ -294,6 +294,14 @@ export const CATALOGO_BASE: Catalogo = {
       apoio: "Não reembolsável: 35% a 45% conforme a ilha, até 65% com prémios",
       ligacao: "https://portugal2030.pt/wp-content/uploads/sites/3/2026/09/AVISO-ACORES2030-2026-21-Base-Economica-Local.pdf",
       nota: "Candidaturas encerradas (última fase a 30/11/2026).", verificadoEm: "2026-12-03",
+    },
+    {
+      id: "acores2030-2026-26", codigo: "ACORES2030-2026-26", nome: "INOVAR 2030 — Valorização económica do conhecimento nas empresas", programa: "Açores 2030 (FEDER)",
+      resumo: "Projetos de I&D em copromoção entre empresas e entidades científicas dos Açores, liderados obrigatoriamente por uma empresa (custo total de 200 001 a 440 820 euros, até 30 meses).",
+      regioes: ["PT-AC"], dimensoes: TODAS, estado: "aberto", inicio: "2026-09-28", fim: "2027-01-15T18:00",
+      apoio: "Subvenção: até 80% para empresas",
+      ligacao: "https://portugal2030.pt/avisos/",
+      nota: "Procure o código ACORES2030-2026-26. Prazo: 15/01/2027 às 18h de Lisboa (17h nos Açores). Exige investigador principal doutorado e a contratação de pelo menos um doutorado; o projeto não pode ter começado. Há requisitos de ETI para a empresa líder: confirme no aviso.", verificadoEm: "2026-12-10",
     },
     {
       id: "mar2030-2026-34", codigo: "MAR2030-2026-34", nome: "Mar 2030 — GAL ADELIAÇOR MAR", programa: "Mar 2030 (FEAMPA)",
