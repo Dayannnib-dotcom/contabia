@@ -159,12 +159,12 @@ const IDE = "https://ide.madeira.gov.pt";
 const COMPETE = "https://www.compete2030.gov.pt/avisos/";
 
 /**
- * Catálogo de partida, verificado em fontes oficiais e de consultoras a 13/11/2026 (revisto a 14/12/2026).
+ * Catálogo de partida, verificado em fontes oficiais e de consultoras a 13/11/2026 (revisto a 17/12/2026).
  * O administrador publica versões novas em POST /v1/admin/apoios.
  */
 export const CATALOGO_BASE: Catalogo = {
-  versao: "2026-12-14",
-  verificadoEm: "2026-12-14",
+  versao: "2026-12-17",
+  verificadoEm: "2026-12-17",
   linhas: [
     {
       id: "m2030-2026-38", codigo: "M2030-2026-38", nome: "Funcionamento 2030 — Outros custos de funcionamento", programa: "Madeira 2030 (FEDER) · IDE-RAM",
@@ -189,7 +189,8 @@ export const CATALOGO_BASE: Catalogo = {
     {
       id: "mpr-2026-7", codigo: "MPr-2026-7", nome: "SIID — Demonstradores", programa: "COMPETE 2030",
       resumo: "Projetos de I&D que demonstram uma tecnologia ou produto novo em ambiente real.",
-      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2026-12-29T17:00", ligacao: COMPETE, verificadoEm: "2026-12-14",
+      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2026-12-29T17:00", ligacao: "https://compete2030.gov.pt/avisos/siid-id-empresarial-demonstradores-individuais_mpr-2026-7/",
+      nota: "Para PME e empresas de pequena-média capitalização (Small Mid Cap); as outras grandes empresas não são elegíveis.", verificadoEm: "2026-12-17",
     },
     {
       id: "mpr-2026-4", codigo: "MPr-2026-4", nome: "SIID — I&D com parceiros europeus", programa: "COMPETE 2030",
@@ -264,12 +265,12 @@ export const CATALOGO_BASE: Catalogo = {
       nota: "Previsto no plano anual de avisos para 4/1/2027 a 30/12/2027. Regiões, taxa e CAE elegíveis: confirme no aviso quando sair.", verificadoEm: "2026-11-30",
     },
     {
-      id: "sibt-ram-2026", codigo: "Plano anual de avisos", nome: "Base Territorial 2030 — Sistema de Incentivos de Base Territorial da RAM", programa: "Madeira 2030 (FEDER)",
-      resumo: "Apoio ao investimento de micro e pequenas empresas da Madeira (despesa elegível de 25 mil a 300 mil euros, salvo outro valor no aviso).",
+      id: "m2030-2026-40", codigo: "M2030-2026-40", nome: "Base Territorial 2030 — Sistema de Incentivos de Base Territorial da RAM", programa: "Madeira 2030 (FEDER) · IDE-RAM",
+      resumo: "Criação, expansão e modernização de micro e pequenas empresas da Madeira (despesa elegível total de 25 mil a 300 mil euros).",
       regioes: ["PT-MA"], dimensoes: ["micro", "pequena"], excluiDivisoes: ["01", "02", "36", "50", "51", "53", "64", "65", "66", "68", "87", "88", "91", "92", "94", "97", "98", "99"],
-      estado: "previsto", apoio: "Não reembolsável: 50% (+10% em Porto Moniz, São Vicente, Santana e Porto Santo)",
-      ligacao: "https://joram.madeira.gov.pt/joram/1serie/Ano%20de%202026/ISerie-209-2026-11-18.pdf",
-      nota: "Regulamento publicado (Portaria n.º 647/2026, JORAM de 18/11/2026); o aviso ainda não foi publicado. O plano anual indica o período de 30/11 a 31/12/2026, mas o lançamento para janeiro a abril de 2027. Há mais exclusões parciais de CAE (ex.: 35, 411, 93): confirme no aviso.", verificadoEm: "2026-12-10",
+      estado: "aberto", inicio: "2026-12-14", fim: "2027-02-19T17:00", apoio: "Não reembolsável: 50% (+10% em Porto Moniz, São Vicente, Santana e Porto Santo)",
+      ligacao: "https://madeira.portugal2030.pt/2026/12/14/madeira-2030-lanca-aviso-concurso-de-10-milhoes-de-euros-para-apoiar-a-criacao-expansao-e-modernizacao-de-micro-e-pequenas-empresas/",
+      nota: "Exige contabilidade organizada. Candidatura no Balcão dos Fundos até 19/02/2027 às 17h. As exclusões de CAE indicadas vêm do regulamento (Portaria n.º 647/2026); há mais exclusões parciais (ex.: 35, 411, 93): confirme no aviso.", verificadoEm: "2026-12-17",
     },
     {
       id: "acores2030-2026-15", codigo: "ACORES2030-2026-15", nome: "Construir 2030 — Pequenos Negócios", programa: "Açores 2030",
