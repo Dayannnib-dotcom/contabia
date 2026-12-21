@@ -159,12 +159,12 @@ const IDE = "https://ide.madeira.gov.pt";
 const COMPETE = "https://www.compete2030.gov.pt/avisos/";
 
 /**
- * Catálogo de partida, verificado em fontes oficiais e de consultoras a 13/11/2026 (revisto a 17/12/2026).
+ * Catálogo de partida, verificado em fontes oficiais e de consultoras a 13/11/2026 (revisto a 21/12/2026).
  * O administrador publica versões novas em POST /v1/admin/apoios.
  */
 export const CATALOGO_BASE: Catalogo = {
-  versao: "2026-12-17",
-  verificadoEm: "2026-12-17",
+  versao: "2026-12-21",
+  verificadoEm: "2026-12-21",
   linhas: [
     {
       id: "m2030-2026-38", codigo: "M2030-2026-38", nome: "Funcionamento 2030 — Outros custos de funcionamento", programa: "Madeira 2030 (FEDER) · IDE-RAM",
@@ -190,20 +190,20 @@ export const CATALOGO_BASE: Catalogo = {
       id: "mpr-2026-7", codigo: "MPr-2026-7", nome: "SIID — Demonstradores", programa: "COMPETE 2030",
       resumo: "Projetos de I&D que demonstram uma tecnologia ou produto novo em ambiente real.",
       regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2026-12-29T17:00", ligacao: "https://compete2030.gov.pt/avisos/siid-id-empresarial-demonstradores-individuais_mpr-2026-7/",
-      nota: "Para PME e empresas de pequena-média capitalização (Small Mid Cap); as outras grandes empresas não são elegíveis.", verificadoEm: "2026-12-17",
+      nota: "Para PME e empresas de pequena-média capitalização (Small Mid Cap); as outras grandes empresas não são elegíveis.", verificadoEm: "2026-12-21",
     },
     {
       id: "mpr-2026-4", codigo: "MPr-2026-4", nome: "SIID — I&D com parceiros europeus", programa: "COMPETE 2030",
       resumo: "Internacionalização de I&D: projetos de investigação com parceiros de outros países europeus.",
       regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "fechado", fim: "2026-11-25T17:00", ligacao: COMPETE,
-      nota: "Receção de candidaturas suspensa no COMPETE 2030 desde as 17h de 25/11/2026 (o prazo previsto era 29/12/2026).", verificadoEm: "2026-12-14",
+      nota: "Receção de candidaturas suspensa no COMPETE 2030 desde as 17h de 25/11/2026 (o prazo previsto era 29/12/2026).", verificadoEm: "2026-12-21",
     },
     {
       id: "mpr-2026-01", codigo: "MPR-2026-01", nome: "SITCE — Descarbonização (Regime Contratual de Investimento)", programa: "COMPETE 2030",
       resumo: "Grandes projetos de investimento para reduzir emissões e consumo de energia nos processos da empresa.",
       regioes: ["PT"], territorio: "as regiões Norte, Centro, Lisboa, Alentejo e Algarve", dimensoes: ["grande"], estado: "aberto", fim: "2026-12-30T18:00",
       ligacao: "https://www.compete2030.gov.pt/wp-content/uploads/2026/01/Aviso-MPR-2026-01-Apoios-a-Eficiencia-energetica-e-Descarbonizacao-Empresas-26_01_2026_Publicado.pdf",
-      nota: "Só a fase do Regime Contratual de Investimento (grandes empresas, despesa elegível mínima de 25 M€, ou 15 M€ com interesse estratégico) continua aberta. O regime geral já fechou.", verificadoEm: "2026-12-14",
+      nota: "Só a fase do Regime Contratual de Investimento (grandes empresas, despesa elegível mínima de 25 M€, ou 15 M€ com interesse estratégico) continua aberta. O regime geral já fechou.", verificadoEm: "2026-12-21",
     },
     {
       id: "mpr-2026-11", codigo: "MPr-2026-11", nome: "SIID — I&D Empresarial (individual e em copromoção)", programa: "Centro 2030, Alentejo 2030, Algarve 2030 e Lisboa 2030",
@@ -216,24 +216,26 @@ export const CATALOGO_BASE: Catalogo = {
     {
       id: "mpr-2026-9", codigo: "MPr-2026-9", nome: "STEP — I&D&I em tecnologias digitais e biotecnologia", programa: "COMPETE 2030 (STEP)",
       resumo: "I&D e inovação em tecnologias digitais, deep tech ou biotecnologia.",
-      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-04T17:00", ligacao: COMPETE,
-      nota: "O projeto tem de ser nestas tecnologias, qualquer que seja o setor.", verificadoEm: "2026-12-14",
+      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-29T17:00", ligacao: "https://compete2030.gov.pt/avisos/step-idi-empresarial-digital-e-biotecnologia_mpr-2026-9/",
+      nota: "O projeto tem de ser nestas tecnologias, qualquer que seja o setor. Prazo prorrogado a 17/12/2026 até 29/01/2027 às 17h.", verificadoEm: "2026-12-21",
     },
     {
       id: "mpr-2026-10", codigo: "MPr-2026-10", nome: "STEP — Inovação produtiva em tecnologias digitais e biotecnologia", programa: "COMPETE 2030 (STEP)",
       resumo: "Investimento produtivo para fabricar ou desenvolver tecnologias digitais, deep tech ou biotecnologia.",
-      regioes: ["PT"], territorio: "as regiões Norte, Centro, Alentejo e Algarve", dimensoes: TODAS, estado: "aberto", fim: "2027-01-04T17:00", ligacao: COMPETE,
-      nota: "No Algarve a candidatura é separada. Exige contabilidade organizada.", verificadoEm: "2026-12-14",
+      regioes: ["PT"], territorio: "as regiões Norte, Centro, Alentejo e Algarve", dimensoes: TODAS, estado: "aberto", fim: "2027-01-29T17:00", ligacao: "https://compete2030.gov.pt/avisos/step-inovacao-produtiva-digital-e-biotecnologia_mpr-2026-10/",
+      nota: "No Algarve a candidatura é separada. Exige contabilidade organizada. Prazo prorrogado a 17/12/2026 até 29/01/2027 às 17h.", verificadoEm: "2026-12-21",
     },
     {
       id: "compete2030-2026-11", codigo: "COMPETE2030-2026-11", nome: "STEP — I&D&I em tecnologias de energia limpa", programa: "COMPETE 2030 (STEP)",
       resumo: "I&D e inovação em tecnologias limpas e eficientes do ponto de vista energético.",
-      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-04T17:00", ligacao: COMPETE, verificadoEm: "2026-12-14",
+      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-29T17:00", ligacao: "https://compete2030.gov.pt/avisos/step-idi-empresarial-energia_compete2030-2026-11/",
+      nota: "Prazo prorrogado a 17/12/2026 até 29/01/2027 às 17h.", verificadoEm: "2026-12-21",
     },
     {
       id: "compete2030-2026-12", codigo: "COMPETE2030-2026-12", nome: "STEP — Inovação produtiva em tecnologias de energia limpa", programa: "COMPETE 2030 (STEP)",
       resumo: "Investimento produtivo em tecnologias limpas e eficientes do ponto de vista energético.",
-      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-04T17:00", ligacao: COMPETE, verificadoEm: "2026-12-14",
+      regioes: ["PT"], territorio: "as regiões Norte, Centro e Alentejo", dimensoes: TODAS, estado: "aberto", fim: "2027-01-29T17:00", ligacao: "https://compete2030.gov.pt/avisos/step-inovacao-produtiva_energia_compete2030-2026-12/",
+      nota: "Prazo prorrogado a 17/12/2026 até 29/01/2027 às 17h.", verificadoEm: "2026-12-21",
     },
     {
       id: "norte2030-2026-28", codigo: "NORTE2030-2026-28", nome: "SI Base Territorial — CIM Cávado", programa: "Norte 2030 (FEDER) · CIM Cávado",
@@ -270,7 +272,7 @@ export const CATALOGO_BASE: Catalogo = {
       regioes: ["PT-MA"], dimensoes: ["micro", "pequena"], excluiDivisoes: ["01", "02", "36", "50", "51", "53", "64", "65", "66", "68", "87", "88", "91", "92", "94", "97", "98", "99"],
       estado: "aberto", inicio: "2026-12-14", fim: "2027-02-19T17:00", apoio: "Não reembolsável: 50% (+10% em Porto Moniz, São Vicente, Santana e Porto Santo)",
       ligacao: "https://madeira.portugal2030.pt/2026/12/14/madeira-2030-lanca-aviso-concurso-de-10-milhoes-de-euros-para-apoiar-a-criacao-expansao-e-modernizacao-de-micro-e-pequenas-empresas/",
-      nota: "Exige contabilidade organizada. Candidatura no Balcão dos Fundos até 19/02/2027 às 17h. As exclusões de CAE indicadas vêm do regulamento (Portaria n.º 647/2026); há mais exclusões parciais (ex.: 35, 411, 93): confirme no aviso.", verificadoEm: "2026-12-17",
+      nota: "Exige contabilidade organizada. Candidatura no Balcão dos Fundos até 19/02/2027 às 17h. As exclusões de CAE indicadas vêm do regulamento (Portaria n.º 647/2026); há mais exclusões parciais (ex.: 35, 411, 93): confirme no aviso.", verificadoEm: "2026-12-21",
     },
     {
       id: "acores2030-2026-15", codigo: "ACORES2030-2026-15", nome: "Construir 2030 — Pequenos Negócios", programa: "Açores 2030",
@@ -302,7 +304,7 @@ export const CATALOGO_BASE: Catalogo = {
       regioes: ["PT-AC"], dimensoes: TODAS, estado: "aberto", inicio: "2026-09-28", fim: "2027-01-15T18:00",
       apoio: "Subvenção: até 80% para empresas",
       ligacao: "https://portugal2030.pt/avisos/",
-      nota: "Procure o código ACORES2030-2026-26. Prazo: 15/01/2027 às 18h de Lisboa (17h nos Açores). Exige investigador principal doutorado e a contratação de pelo menos um doutorado; o projeto não pode ter começado. Há requisitos de ETI para a empresa líder: confirme no aviso.", verificadoEm: "2026-12-10",
+      nota: "Procure o código ACORES2030-2026-26. Prazo: 15/01/2027 às 18h de Lisboa (17h nos Açores). Exige investigador principal doutorado e a contratação de pelo menos um doutorado; o projeto não pode ter começado. Há requisitos de ETI para a empresa líder: confirme no aviso.", verificadoEm: "2026-12-21",
     },
     {
       id: "mar2030-2026-34", codigo: "MAR2030-2026-34", nome: "Mar 2030 — GAL ADELIAÇOR MAR", programa: "Mar 2030 (FEAMPA)",
