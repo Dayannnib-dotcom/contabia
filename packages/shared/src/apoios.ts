@@ -159,12 +159,12 @@ const IDE = "https://ide.madeira.gov.pt";
 const COMPETE = "https://www.compete2030.gov.pt/avisos/";
 
 /**
- * Catálogo de partida, verificado em fontes oficiais e de consultoras a 13/11/2026 (revisto a 21/12/2026).
+ * Catálogo de partida, verificado em fontes oficiais e de consultoras a 13/11/2026 (revisto a 22/12/2026).
  * O administrador publica versões novas em POST /v1/admin/apoios.
  */
 export const CATALOGO_BASE: Catalogo = {
-  versao: "2026-12-21",
-  verificadoEm: "2026-12-21",
+  versao: "2026-12-22",
+  verificadoEm: "2026-12-22",
   linhas: [
     {
       id: "m2030-2026-38", codigo: "M2030-2026-38", nome: "Funcionamento 2030 — Outros custos de funcionamento", programa: "Madeira 2030 (FEDER) · IDE-RAM",
@@ -211,7 +211,7 @@ export const CATALOGO_BASE: Catalogo = {
       regioes: ["PT"], territorio: "as regiões Centro, Alentejo, Algarve e Área Metropolitana de Lisboa", dimensoes: PME, estado: "aberto", inicio: "2026-10-30T18:00", fim: "2026-12-30T18:00",
       apoio: "Subvenção: base até 50% (investigação industrial) e 25% (desenvolvimento experimental), com majorações até 80% (Lisboa até 40%)",
       ligacao: "https://portugal2030.pt/wp-content/uploads/sites/3/2026/10/MPR-2026-11_SIID-ID_Final_30_10_2026.pdf",
-      nota: "Também para empresas de pequena-média capitalização (Small Mid Cap). Investimento elegível mínimo de 150 mil euros; projeto numa só região. Exige contabilidade organizada.", verificadoEm: "2026-11-16",
+      nota: "Também para empresas de pequena-média capitalização (Small Mid Cap). Investimento elegível mínimo de 150 mil euros; projeto numa só região. Exige contabilidade organizada.", verificadoEm: "2026-12-22",
     },
     {
       id: "mpr-2026-9", codigo: "MPr-2026-9", nome: "STEP — I&D&I em tecnologias digitais e biotecnologia", programa: "COMPETE 2030 (STEP)",
@@ -252,7 +252,22 @@ export const CATALOGO_BASE: Catalogo = {
       regioes: ["PT"], territorio: "a região do Algarve", dimensoes: ["micro", "pequena"], estado: "aberto", inicio: "2026-04-30", fim: "2027-01-15T18:00",
       apoio: "Subvenção: cofinanciamento até 60%",
       ligacao: "https://algarve.portugal2030.pt/2026/05/06/apoio-de-5-milhoes-de-euros-para-pme-expandirem-e-modernizarem-atividade/",
-      nota: "Candidaturas por fases; a última fecha a 15/01/2027 às 18h. Há indicação de que a 2.ª fase passou para 30/11/2026: confirme no aviso. As atividades turísticas estão excluídas: confirme a lista de CAE no aviso.", verificadoEm: "2026-11-19",
+      nota: "Candidaturas por fases; a 3.ª e última fecha a 15/01/2027 (confirme a hora no aviso). Investimento mínimo de 25 mil euros. As atividades turísticas estão excluídas: confirme a lista de CAE no aviso.", verificadoEm: "2026-12-22",
+    },
+    {
+      id: "algarve-2026-6", codigo: "ALGARVE-2026-6", nome: "Empreendedorismo Qualificado — Algarve", programa: "Algarve 2030 (FEDER)",
+      resumo: "Arranque e crescimento de micro e pequenas empresas jovens (menos de 5 anos de atividade) da região do Algarve.",
+      regioes: ["PT"], territorio: "a região do Algarve", dimensoes: ["micro", "pequena"], estado: "aberto",
+      apoio: "Subvenção: taxa base até 70%, podendo chegar a 75%",
+      ligacao: "https://portugal2030.pt/avisos/",
+      nota: "Procure o código ALGARVE-2026-6. Só para empresas com menos de 5 anos de atividade. Candidaturas por fases; a 3.ª e última fecha a 15/01/2027 (confirme a hora no aviso).", verificadoEm: "2026-12-22",
+    },
+    {
+      id: "alentejo2030-economia-circular-si", codigo: "Alentejo 2030 — Economia Circular (SI)", nome: "Economia Circular nas PME — Alentejo", programa: "Alentejo 2030 (FEDER)",
+      resumo: "Investimentos de PME na transição para a economia circular (Sistema de Incentivos à Transição Climática e Energética).",
+      regioes: ["PT"], territorio: "a região do Alentejo (NUTS II)", dimensoes: PME, estado: "aberto",
+      ligacao: "https://portugal2030.pt/aviso/economia-circular-si/",
+      nota: "Candidaturas até 29/01/2027 (confirme a hora e o código do aviso). O investimento tem de ficar num estabelecimento no Alentejo. Taxa de apoio e CAE elegíveis: confirme no aviso.", verificadoEm: "2026-12-22",
     },
     {
       id: "sice-qualificacao-2026", codigo: "Plano anual de avisos", nome: "SICE — Qualificação das PME", programa: "Norte 2030, Centro 2030, Alentejo 2030",

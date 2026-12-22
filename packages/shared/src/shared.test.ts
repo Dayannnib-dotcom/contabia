@@ -47,6 +47,10 @@ test("Calendário fiscal", () => {
   assert.equal(prox.at(0)?.codigo, "dp_iva");
   const prorrogada = obrigacoesDoMes(2026, 4, "mensal", { ...REGRAS_BASE, prorrogacoes: [{ obrigacao: "efatura", periodo: "2026-04", novoPrazo: "2026-05-08", fonte: "Despacho" }] });
   assert.equal(prorrogada.find((o) => o.codigo === "efatura")?.prazo, "2026-05-08");
+  // OE2027: faturas de 2027 comunicam-se até ao dia 7 do mês seguinte (antes, dia 5).
+  assert.equal(obrigacoesDoMes(2026, 12, "mensal").find((o) => o.codigo === "efatura")?.prazo, "2027-01-05");
+  assert.equal(obrigacoesDoMes(2027, 1, "mensal").find((o) => o.codigo === "efatura")?.prazo, "2027-02-08"); // 7/2/2027 é domingo
+  assert.equal(REGRAS_BASE.pdfSemAssinaturaAceiteAte, "2027-12-31");
 });
 
 test("Formatação", () => {

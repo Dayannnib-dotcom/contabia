@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Regras } from "../../components/Regras";
 import { useLocalSearchParams, useNavigation } from "expo-router";
-import { euros, motivoLegivel, nomePeriodo, type Lancamento } from "@contabia/shared";
+import { diaComunicacaoFaturas, euros, motivoLegivel, nomePeriodo, REGRAS_BASE, type Lancamento } from "@contabia/shared";
 import { Apoios, EspacoServicosVista, useTempoTrabalho, RespostaRapida, Banco, Botao, RegistoAtividade, Campo, Cartao, Chip, Ecra, Erro, Linha, MensagemLuis, MostrarMais, usePaginacao, Numero, Texto, Titulo, Vazio, VerOriginal, cor, entregarFicheiro, useDados, useSessao } from "@contabia/ui";
 
 type Sec = "servicos" | "revisao" | "banco" | "regras" | "iva" | "pedidos" | "saft" | "fecho" | "atividade" | "apoios";
@@ -279,11 +279,11 @@ function Saft({ id }: { id: string }) {
     <View style={{ gap: 12 }}>
       <Cartao>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}><Texto forte tamanho={16}>SAF-T de faturação</Texto><Chip texto="Envio automático" tipo="bom" /></View>
-        <Texto sec>Comunicado até ao dia 5 de cada mês; hash, ATCUD e QR verificados em cada documento.</Texto>
+        <Texto sec>Comunicado até ao dia {diaComunicacaoFaturas(ano, new Date().getMonth() + 1)} do mês seguinte; hash, ATCUD e QR verificados em cada documento.</Texto>
       </Cartao>
       <Cartao>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}><Texto forte tamanho={16}>SAF-T da contabilidade {ano}</Texto><Chip texto="Preparação" tipo="aviso" /></View>
-        <Texto sec>Estrutura 1.04_01 (Portaria n.º 302/2016). Gere um ficheiro de teste para validar antes de ser obrigatório.</Texto>
+        <Texto sec>Estrutura 1.04_01 (Portaria n.º 302/2016). Obrigatório para os períodos de {REGRAS_BASE.saftContabilidadeObrigatorioDesde} e seguintes; gere já um ficheiro de teste para validar.</Texto>
         <Botao titulo="Gerar e validar ficheiro" carregando={aGerar} onPress={async () => { setAGerar(true); setErro(null); try { setR(await api.gerarSAFT(id, ano)); } catch (e) { setErro((e as Error).message); } finally { setAGerar(false); } }} />
         <Erro texto={erro} />
         {r ? (

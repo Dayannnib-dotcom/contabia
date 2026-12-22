@@ -26,8 +26,8 @@ export interface Regras {
 }
 
 export const REGRAS_BASE: Regras = {
-  versao: "2026.11",
-  publicadaEm: "2026-11-11",
+  versao: "2027.01",
+  publicadaEm: "2026-12-22",
   taxasIVA: [
     { desde: "2012-04-01", regiao: "PT", reduzida: 6, intermedia: 13, normal: 23 },
     { desde: "2012-04-01", regiao: "PT-MA", reduzida: 5, intermedia: 12, normal: 22 },
@@ -35,11 +35,14 @@ export const REGRAS_BASE: Regras = {
     { desde: "2012-04-01", regiao: "PT-AC", reduzida: 4, intermedia: 9, normal: 16 },
   ],
   prorrogacoes: [],
-  saftContabilidadeObrigatorioDesde: "2027",
-  pdfSemAssinaturaAceiteAte: "2026-12-31",
+  // OE2027 (Decreto da AR n.º 124/XVII, art. 122.º): SAF-T da contabilidade para os períodos de 2028
+  // e seguintes (entrega em 2029); faturas em PDF aceites como eletrónicas até 31/12/2027.
+  saftContabilidadeObrigatorioDesde: "2028",
+  pdfSemAssinaturaAceiteAte: "2027-12-31",
   fontes: {
     taxasIVA: "https://www.pwc.pt/pt/pwcinforfisco/guia-fiscal/2026/iva.html",
     saft: "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/questoes_frequentes/pages/faqs-00276.aspx",
+    oe2027: "https://www.parlamento.pt/OrcamentoEstado/paginas/oe.aspx",
   },
 };
 
@@ -80,13 +83,21 @@ function somarMeses(ano: number, mes: number, n: number): [number, number] {
   return [Math.floor(t / 12), (t % 12) + 1];
 }
 
+/**
+ * Dia-limite para comunicar as faturas de um mês à AT (art. 3.º do DL 198/2012).
+ * O OE2027 (art. 123.º) passa-o do dia 5 para o dia 7 do mês seguinte, para faturas emitidas a partir de 2027.
+ */
+export function diaComunicacaoFaturas(ano: number, mes: number): number {
+  return ano * 12 + mes >= 2027 * 12 + 1 ? 7 : 5;
+}
+
 /** Obrigações geradas pela atividade de um mês (ano, mes 1-12). */
 export function obrigacoesDoMes(ano: number, mes: number, regime: RegimeIVA, regras: Regras = REGRAS_BASE): Obrigacao[] {
   const per = `${ano}-${String(mes).padStart(2, "0")}`;
   const [a1, m1] = somarMeses(ano, mes, 1);
   const [a2, m2] = somarMeses(ano, mes, 2);
   const out: Obrigacao[] = [
-    { codigo: "efatura", descricao: "Comunicação de faturas (SAF-T de faturação)", periodo: per, prazo: diaUtil(a1, m1, 5) },
+    { codigo: "efatura", descricao: "Comunicação de faturas (SAF-T de faturação)", periodo: per, prazo: diaUtil(a1, m1, diaComunicacaoFaturas(ano, mes)) },
     { codigo: "dmr", descricao: "Declaração mensal de remunerações (AT e SS)", periodo: per, prazo: diaUtil(a1, m1, 10) },
     { codigo: "retencoes", descricao: "Pagamento de retenções na fonte", periodo: per, prazo: diaUtil(a1, m1, 20) },
   ];

@@ -117,7 +117,7 @@ export function responderPorRegras(pergunta: string, ctx: ContextoAssistente): R
   }
   if (tem("comunicar", "e-fatura", "efatura", "saf-t de fatura")) {
     return {
-      resposta: "As faturas emitidas comunicam-se à AT até ao dia 5 do mês seguinte. Se não houver faturação, tem de comunicar a inexistência. O seu contabilista confirma que a comunicação está feita.",
+      resposta: "As faturas emitidas comunicam-se à AT até ao dia 5 do mês seguinte (a partir das faturas de janeiro de 2027, até ao dia 7, com o Orçamento do Estado para 2027). Se não houver faturação, tem de comunicar a inexistência. O seu contabilista confirma que a comunicação está feita.",
       fontes: ["DL n.º 198/2012, art. 3.º"], encaminharParaContabilista: false,
     };
   }
