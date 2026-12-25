@@ -5,8 +5,8 @@ name: Cópia de segurança diária
 # como artefacto deste repositório durante 30 dias. O repositório é público: quem tiver conta no GitHub
 # pode descarregar o ficheiro, mas sem a frase secreta não o abre.
 # Segredos necessários (Settings → Secrets and variables → Actions):
-#   BD_DESTINO    — o endereço da base em uso no Neon (o mesmo da DATABASE_URL do Render).
-#                   Se não existir, usa-se BD_PRODUCAO. Se a base mudar, atualize este segredo.
+#   BD_PRODUCAO   — o endereço da base em uso no Neon (o mesmo da DATABASE_URL do Render).
+#                   Se a base mudar, atualize também este segredo.
 #   FRASE_COPIAS  — a frase secreta que cifra as cópias (guarde-a também fora do GitHub)
 # Para recuperar: descarregar o artefacto, depois
 #   gpg -d contabia-AAAA-MM-DD.dump.gpg > contabia.dump
@@ -25,18 +25,17 @@ jobs:
       run:
         shell: bash
     env:
-      BD: ${{ secrets.BD_DESTINO || secrets.BD_PRODUCAO }}
-      ORIGEM_BD: ${{ secrets.BD_DESTINO && 'BD_DESTINO' || 'BD_PRODUCAO' }}
+      BD: ${{ secrets.BD_PRODUCAO }}
       FRASE_COPIAS: ${{ secrets.FRASE_COPIAS }}
       CONTAR_TABELAS: SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'
     steps:
       - name: Verificar os segredos
         run: |
-          [ -n "$BD" ] || { echo "Falta o segredo BD_DESTINO (ou BD_PRODUCAO)" >&2; exit 1; }
+          [ -n "$BD" ] || { echo "Falta o segredo BD_PRODUCAO" >&2; exit 1; }
           [ -n "$FRASE_COPIAS" ] || { echo "Falta o segredo FRASE_COPIAS" >&2; exit 1; }
           # Só o domínio do fornecedor (por exemplo neon.tech), nunca o endereço
           servidor=${BD##*@}; servidor=${servidor%%[:/?]*}
-          echo "A usar $ORIGEM_BD, em $(echo "$servidor" | awk -F. '{print $(NF-1)"."$NF}')"
+          echo "Base de dados em $(echo "$servidor" | awk -F. '{print $(NF-1)"."$NF}')"
       - name: Confirmar que é a base em uso
         # A app cria as tabelas novas ao arrancar. Se faltar uma tabela que o código já tem
         # há muito (Plano Família, 20/11/2026), o endereço é de uma base antiga ou parada.

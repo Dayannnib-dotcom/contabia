@@ -25,7 +25,7 @@ O servidor (`contabia-eu`, no Render) e a base de dados (no Neon) estão em Fran
 
 ### Cópia de segurança
 
-Todos os dias, o GitHub Actions («Cópia de segurança diária») exporta a base em uso no Neon, confirma que é a da app, ensaia o restauro, cifra a cópia (AES-256) e guarda-a 30 dias. Para fazer uma na hora: Actions → «Cópia de segurança diária» → Run workflow. Segredos: `BD_DESTINO` (o mesmo endereço da `DATABASE_URL` do Render) e `FRASE_COPIAS` (guarde-a também fora do GitHub: sem ela as cópias não abrem). Os passos de recuperação estão no início de `.github/workflows/copia-seguranca.yml`.
+Todos os dias, o GitHub Actions («Cópia de segurança diária») exporta a base em uso no Neon, confirma que é a da app, ensaia o restauro, cifra a cópia (AES-256) e guarda-a 30 dias. Para fazer uma na hora: Actions → «Cópia de segurança diária» → Run workflow. Segredos: `BD_PRODUCAO` (o mesmo endereço da `DATABASE_URL` do Render) e `FRASE_COPIAS` (guarde-a também fora do GitHub: sem ela as cópias não abrem). Os passos de recuperação estão no início de `.github/workflows/copia-seguranca.yml`.
 
 ### Avisos no telemóvel
 
