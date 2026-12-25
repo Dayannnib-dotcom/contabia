@@ -1,10 +1,12 @@
 name: Cópia de segurança diária
 
-# Todos os dias às 03:17 (UTC) exporta a base de dados de produção, cifra-a com AES-256
-# e guarda-a como artefacto deste repositório durante 30 dias. O repositório é público:
-# quem tiver conta no GitHub pode descarregar o ficheiro, mas sem a frase secreta não o abre.
+# Todos os dias às 03:17 (UTC) exporta a base de dados em uso (Neon, Frankfurt), confirma que é mesmo
+# a base da app, restaura a cópia numa base vazia para provar que abre, cifra-a com AES-256 e guarda-a
+# como artefacto deste repositório durante 30 dias. O repositório é público: quem tiver conta no GitHub
+# pode descarregar o ficheiro, mas sem a frase secreta não o abre.
 # Segredos necessários (Settings → Secrets and variables → Actions):
-#   BD_PRODUCAO   — o endereço da base de dados em uso
+#   BD_DESTINO    — o endereço da base em uso no Neon (o mesmo da DATABASE_URL do Render).
+#                   Se não existir, usa-se BD_PRODUCAO. Se a base mudar, atualize este segredo.
 #   FRASE_COPIAS  — a frase secreta que cifra as cópias (guarde-a também fora do GitHub)
 # Para recuperar: descarregar o artefacto, depois
 #   gpg -d contabia-AAAA-MM-DD.dump.gpg > contabia.dump
@@ -19,23 +21,53 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container: postgres:18
+    defaults:
+      run:
+        shell: bash
     env:
-      BD_PRODUCAO: ${{ secrets.BD_PRODUCAO }}
+      BD: ${{ secrets.BD_DESTINO || secrets.BD_PRODUCAO }}
       FRASE_COPIAS: ${{ secrets.FRASE_COPIAS }}
+      CONTAR_TABELAS: SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'
     steps:
       - name: Verificar os segredos
         run: |
-          [ -n "$BD_PRODUCAO" ] || { echo "Falta o segredo BD_PRODUCAO" >&2; exit 1; }
+          [ -n "$BD" ] || { echo "Falta o segredo BD_DESTINO (ou BD_PRODUCAO)" >&2; exit 1; }
           [ -n "$FRASE_COPIAS" ] || { echo "Falta o segredo FRASE_COPIAS" >&2; exit 1; }
-      - name: Exportar e cifrar
+      - name: Confirmar que é a base em uso
+        # A app cria as tabelas novas ao arrancar. Se faltar uma tabela que o código já tem
+        # há muito (Plano Família, 20/11/2026), o endereço é de uma base antiga ou parada.
+        run: |
+          for t in empresas contabilistas documentos agregados membros_casa despesas_casa; do
+            r=$(psql -d "$BD" -Atc "SELECT to_regclass('public.$t') IS NOT NULL")
+            [ "$r" = t ] || { echo "Falta a tabela $t: este endereço não é o da base em uso." >&2; exit 1; }
+          done
+          echo "Base em uso confirmada."
+      - name: Exportar
+        run: |
+          pg_dump --no-owner --no-acl -Fc -d "$BD" -f /tmp/contabia.dump
+          psql -d "$BD" -Atc "$CONTAR_TABELAS" > /tmp/tabelas-origem.txt
+      - name: Provar que a cópia se restaura
+        run: |
+          install -d -o postgres /tmp/ensaio
+          chmod 644 /tmp/contabia.dump
+          gosu postgres initdb -D /tmp/ensaio/dados -A trust >/dev/null
+          gosu postgres pg_ctl -D /tmp/ensaio/dados -o "-k /tmp/ensaio -c listen_addresses=''" -l /tmp/ensaio/registo.txt -w start >/dev/null
+          gosu postgres createdb -h /tmp/ensaio ensaio
+          gosu postgres pg_restore --no-owner --no-acl --exit-on-error -h /tmp/ensaio -d ensaio /tmp/contabia.dump
+          gosu postgres psql -h /tmp/ensaio -d ensaio -Atc "$CONTAR_TABELAS" > /tmp/tabelas-copia.txt
+          gosu postgres pg_ctl -D /tmp/ensaio/dados -m immediate stop >/dev/null
+          rm -rf /tmp/ensaio
+          diff /tmp/tabelas-origem.txt /tmp/tabelas-copia.txt
+          echo "Restauro de ensaio correto: $(cat /tmp/tabelas-copia.txt) tabelas."
+      - name: Cifrar
         run: |
           apt-get update -qq && apt-get install -y -qq gnupg >/dev/null
-          nome="contabia-$(date -u +%F).dump"
+          nome="contabia-$(date -u +%F).dump.gpg"
           mkdir -p /tmp/copia
-          pg_dump --no-owner --no-acl -Fc -d "$BD_PRODUCAO" -f "/tmp/$nome"
-          printf '%s' "$FRASE_COPIAS" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
-            --symmetric --cipher-algo AES256 -o "/tmp/copia/$nome.gpg" "/tmp/$nome"
-          rm "/tmp/$nome"
+          cifrar() { printf '%s' "$FRASE_COPIAS" | gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-fd 0 "$@"; }
+          cifrar --symmetric --cipher-algo AES256 -o "/tmp/copia/$nome" /tmp/contabia.dump
+          cifrar -d "/tmp/copia/$nome" | cmp - /tmp/contabia.dump
+          rm /tmp/contabia.dump
           ls -l /tmp/copia
       - name: Guardar a cópia (30 dias)
         uses: actions/upload-artifact@v4
