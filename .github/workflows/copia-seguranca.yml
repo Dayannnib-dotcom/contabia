@@ -26,6 +26,7 @@ jobs:
         shell: bash
     env:
       BD: ${{ secrets.BD_DESTINO || secrets.BD_PRODUCAO }}
+      ORIGEM_BD: ${{ secrets.BD_DESTINO && 'BD_DESTINO' || 'BD_PRODUCAO' }}
       FRASE_COPIAS: ${{ secrets.FRASE_COPIAS }}
       CONTAR_TABELAS: SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'
     steps:
@@ -33,6 +34,9 @@ jobs:
         run: |
           [ -n "$BD" ] || { echo "Falta o segredo BD_DESTINO (ou BD_PRODUCAO)" >&2; exit 1; }
           [ -n "$FRASE_COPIAS" ] || { echo "Falta o segredo FRASE_COPIAS" >&2; exit 1; }
+          # Só o domínio do fornecedor (por exemplo neon.tech), nunca o endereço
+          servidor=${BD##*@}; servidor=${servidor%%[:/?]*}
+          echo "A usar $ORIGEM_BD, em $(echo "$servidor" | awk -F. '{print $(NF-1)"."$NF}')"
       - name: Confirmar que é a base em uso
         # A app cria as tabelas novas ao arrancar. Se faltar uma tabela que o código já tem
         # há muito (Plano Família, 20/11/2026), o endereço é de uma base antiga ou parada.
