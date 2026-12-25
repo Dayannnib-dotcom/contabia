@@ -17,11 +17,15 @@ Duas apps móveis (iOS e Android) e um servidor partilhado:
 - **App da empresa** (abra no telemóvel): https://contabia-eu.onrender.com/empresa/
 - **App do Contabilista Certificado**: https://contabia-eu.onrender.com/contabilista/
 
-Plano gratuito do Render: o servidor adormece após 15 minutos sem uso (o primeiro acesso demora cerca de 1 minuto). Os dados ficam numa base de dados PostgreSQL (`contabia-db`) e já não se perdem quando o serviço reinicia ou é atualizado. A base de dados gratuita do Render expira 30 dias após ser criada; antes disso, passe-a para um plano pago (Basic) no painel do Render.
+Plano gratuito do Render: o servidor adormece após 15 minutos sem uso (o primeiro acesso demora cerca de 1 minuto). Os dados ficam numa base de dados PostgreSQL no Neon e não se perdem quando o serviço reinicia ou é atualizado.
 
 ### Alojamento na UE (RGPD)
 
-O servidor (`contabia-eu`) e a base de dados (`contabia-db-eu`) estão em Frankfurt. O Render não permite mudar a região de um serviço já criado: para mudar de região é preciso criar serviços novos.
+O servidor (`contabia-eu`, no Render) e a base de dados (no Neon) estão em Frankfurt. O Render não permite mudar a região de um serviço já criado: para mudar de região é preciso criar serviços novos.
+
+### Cópia de segurança
+
+Todos os dias, o GitHub Actions («Cópia de segurança diária») exporta a base em uso no Neon, confirma que é a da app, ensaia o restauro, cifra a cópia (AES-256) e guarda-a 30 dias. Para fazer uma na hora: Actions → «Cópia de segurança diária» → Run workflow. Segredos: `BD_PRODUCAO` (o mesmo endereço da `DATABASE_URL` do Render) e `FRASE_COPIAS` (guarde-a também fora do GitHub: sem ela as cópias não abrem). Os passos de recuperação estão no início de `.github/workflows/copia-seguranca.yml`.
 
 ### Avisos no telemóvel
 

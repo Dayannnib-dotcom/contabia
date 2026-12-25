@@ -10,7 +10,7 @@ if (!segredo && process.env.NODE_ENV === "production") throw new Error("Defina J
 // Em produção, sem base de dados permanente os dados perder-se-iam em cada atualização:
 // é melhor o servidor não arrancar (o Render mostra o erro) do que perder dados em silêncio.
 if (!process.env.DATABASE_URL && process.env.NODE_ENV === "production" && process.env.PERMITIR_SEM_BASE_DADOS !== "1")
-  throw new Error("DATABASE_URL em falta: ligue a base de dados PostgreSQL (contabia-db-eu) no Render.");
+  throw new Error("DATABASE_URL em falta: ponha no painel do Render o endereço da base de dados PostgreSQL (Neon).");
 
 const db = await abrirDb(process.env.DATABASE_URL, process.env.DATABASE_URL ? undefined : (process.env.PASTA_DADOS ?? "./data"));
 const { app } = await criarApp(db, {
